@@ -1,25 +1,25 @@
 {
-  "name": "dev-showcase",
+  "name": "web",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "app",
-  "sourceRoot": "apps/dev-showcase/src",
+  "sourceRoot": "apps/web/src",
   "tags": [],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
       "outputs": ["{options.outputPath}"],
       "options": {
-        "outputPath": "dist/apps/dev-showcase",
-        "browser": "apps/dev-showcase/src/main.ts",
-        "tsConfig": "apps/dev-showcase/tsconfig.app.json",
+        "outputPath": "dist/apps/web",
+        "browser": "apps/web/src/main.ts",
+        "tsConfig": "apps/web/tsconfig.app.json",
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/dev-showcase/public"
+            "input": "apps/web/public"
           }
         ],
-        "styles": ["apps/dev-showcase/src/styles.css"]
+        "styles": ["apps/web/src/styles.css"]
       },
       "configurations": {
         "production": {
@@ -50,10 +50,10 @@
       "executor": "@angular/build:dev-server",
       "configurations": {
         "production": {
-          "buildTarget": "dev-showcase:build:production"
+          "buildTarget": "web:build:production"
         },
         "development": {
-          "buildTarget": "dev-showcase:build:development"
+          "buildTarget": "web:build:development"
         }
       },
       "defaultConfiguration": "development"
@@ -69,9 +69,9 @@
       "continuous": true,
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "dev-showcase:build",
+        "buildTarget": "web:build",
         "port": 4200,
-        "staticFilePath": "dist/apps/dev-showcase/browser",
+        "staticFilePath": "dist/apps/web/browser",
         "spa": true
       }
     }
